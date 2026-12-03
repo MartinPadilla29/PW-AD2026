@@ -1,0 +1,586 @@
+
+/* ==============================
+   CONFIGURACIÓN GENERAL
+============================== */
+
+:root {
+    --fondo: #121212;
+    --tarjeta: #1e1e1e;
+    --rojo: #e50914;
+    --rojo-hover: #ff2632;
+    --texto: #ffffff;
+    --texto-secundario: #a3a3a3;
+    --borde: #333333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: radial-gradient(
+        ellipse at top,
+        #301416 0%,
+        #121212 45%
+    );
+    color: var(--texto);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 25px;
+}
+
+
+/* ==============================
+   TÍTULOS
+============================== */
+
+h1 {
+    text-align: center;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 40px;
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: var(--rojo);
+    border-radius: 10px;
+    margin: 15px auto 0;
+}
+
+h2 {
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+
+/* ==============================
+   SECCIÓN DEL FORMULARIO
+============================== */
+
+.form-section {
+    background-color: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-top: 3px solid var(--rojo);
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 45px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+
+/* ==============================
+   CAMPOS DE TEXTO
+============================== */
+
+input {
+    width: 100%;
+    min-width: 0;
+    background-color: #151515;
+    border: 1px solid #3b3b3b;
+    border-radius: 8px;
+    color: var(--texto);
+    padding: 14px 16px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input::placeholder {
+    color: #999999;
+}
+
+input:hover {
+    border-color: #666666;
+}
+
+input:focus {
+    border-color: var(--rojo);
+    box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.15);
+}
+
+input[type="hidden"] {
+    display: none;
+}
+
+
+/* ==============================
+   BOTONES GENERALES
+============================== */
+
+button {
+    font-family: inherit;
+    background-color: var(--rojo);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 
+        background-color 0.3s,
+        transform 0.3s,
+        box-shadow 0.3s;
+}
+
+button:hover {
+    background-color: var(--rojo-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(229, 9, 20, 0.25);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+
+/* ==============================
+   BOTONES DEL FORMULARIO
+============================== */
+
+#btnGuardar {
+    grid-column: 1 / -1;
+    padding: 15px;
+    font-size: 15px;
+}
+
+#btnCancelar {
+    grid-column: 1 / -1;
+    background-color: #333333;
+    border: 1px solid #555555;
+}
+
+#btnCancelar:hover {
+    background-color: #484848;
+    box-shadow: none;
+}
+
+
+/* ==============================
+   CATÁLOGO DE PELÍCULAS
+============================== */
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(240px, 100%), 1fr)
+    );
+    gap: 25px;
+}
+
+
+/* ==============================
+   TARJETAS DE PELÍCULAS
+============================== */
+
+.card {
+    background-color: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: 
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--rojo);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+
+/* ==============================
+   IMÁGENES DE LAS PELÍCULAS
+============================== */
+
+.card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    background-color: #252525;
+    transition: filter 0.3s ease;
+}
+
+.card:hover img {
+    filter: brightness(1.1);
+}
+
+
+/* ==============================
+   INFORMACIÓN DE LAS PELÍCULAS
+============================== */
+
+.card h2,
+.card h3,
+.card h4 {
+    font-size: 20px;
+    color: var(--texto);
+    margin: 15px 16px 10px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.card p {
+    font-size: 14px;
+    color: var(--texto-secundario);
+    margin: 4px 16px;
+    overflow-wrap: anywhere;
+}
+
+.card p strong {
+    color: #eeeeee;
+}
+
+.card p:last-of-type {
+    margin-bottom: 18px;
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+
+/* ==============================
+   BOTONES DE LAS TARJETAS
+============================== */
+
+.card button {
+    margin: 5px 15px;
+    padding: 10px;
+}
+
+.card button:last-child {
+    margin-bottom: 15px;
+}
+
+/* Botón Editar */
+
+.card button[onclick^="editar"],
+.card .btn-editar,
+.card .btn-edit {
+    background-color: #f5c518;
+    color: #121212;
+}
+
+.card button[onclick^="editar"]:hover,
+.card .btn-editar:hover,
+.card .btn-edit:hover {
+    background-color: #ffda47;
+    box-shadow: 0 5px 15px rgba(245, 197, 24, 0.2);
+}
+
+/* Botón Eliminar */
+
+.card button[onclick^="eliminar"],
+.card .btn-eliminar,
+.card .btn-delete {
+    background-color: #b91c1c;
+    color: white;
+}
+
+.card button[onclick^="eliminar"]:hover,
+.card .btn-eliminar:hover,
+.card .btn-delete:hover {
+    background-color: #ef4444;
+}
+
+
+/* ==============================
+   CATÁLOGO VACÍO
+============================== */
+
+.card-container:empty::after {
+    content: "Todavía no hay películas registradas. Agrega tu primera película.";
+    display: block;
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--texto-secundario);
+    background-color: var(--tarjeta);
+    border: 1px dashed #444444;
+    border-radius: 12px;
+    padding: 50px 20px;
+}
+
+
+/* ==============================
+   BARRA DE DESPLAZAMIENTO
+============================== */
+
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #121212;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #444444;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--rojo);
+}
+
+
+/* ==============================
+   DISEÑO RESPONSIVO
+============================== */
+
+@media (max-width: 900px) {
+    .form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card-container {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 25px 15px;
+    }
+
+    h1 {
+        font-size: 28px;
+        margin-bottom: 25px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .form-section {
+        padding: 20px;
+        margin-bottom: 30px;
+    }
+
+    .form {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .card-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .card h3 {
+        font-size: 16px;
+        margin: 12px;
+    }
+
+    .card p {
+        font-size: 12px;
+        margin: 4px 12px;
+    }
+
+    .card button {
+        font-size: 12px;
+        margin: 5px 10px;
+        padding: 10px;
+    }
+}
+
+@media (max-width: 350px) {
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+
+
+/* ==============================
+   CORRECCIÓN DEL CATÁLOGO
+============================== */
+
+#peliculas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 25px;
+    width: 100%;
+    align-items: stretch;
+}
+
+/* Tarjetas de películas */
+
+#peliculas > div,
+#peliculas > article {
+    background-color: #1e1e1e;
+    border: 1px solid #333333;
+    border-radius: 12px;
+    min-width: 0;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+#peliculas > div:hover,
+#peliculas > article:hover {
+    transform: translateY(-5px);
+    border-color: #e50914;
+}
+
+/* Tamaño uniforme de los pósteres */
+
+#peliculas img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 320px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+}
+
+/* Títulos de las películas */
+
+#peliculas h2,
+#peliculas h3,
+#peliculas h4 {
+    font-size: 19px;
+    color: #ffffff;
+    margin: 15px 15px 10px;
+    overflow-wrap: anywhere;
+}
+
+/* Información de cada película */
+
+#peliculas p {
+    font-size: 14px;
+    color: #b5b5b5;
+    margin: 4px 15px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#peliculas p strong {
+    color: #ffffff;
+}
+
+#peliculas p:last-of-type {
+    margin-bottom: 15px;
+}
+
+/* Botones */
+
+#peliculas button {
+    margin: 5px 15px;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#peliculas button:last-child {
+    margin-bottom: 15px;
+}
+
+/* Botón editar */
+
+#peliculas button[onclick^="editar"] {
+    background-color: #f5c518;
+    color: #121212;
+}
+
+#peliculas button[onclick^="editar"]:hover {
+    background-color: #ffda47;
+}
+
+/* Botón eliminar */
+
+#peliculas button[onclick^="eliminar"] {
+    background-color: #b91c1c;
+    color: white;
+}
+
+#peliculas button[onclick^="eliminar"]:hover {
+    background-color: #ef4444;
+}
+
+/* Diseño para tablets */
+
+@media (max-width: 768px) {
+    #peliculas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    #peliculas img {
+        height: auto;
+        aspect-ratio: 2 / 3;
+    }
+}
+
+/* Diseño para celulares */
+
+@media (max-width: 480px) {
+    #peliculas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    #peliculas h3 {
+        font-size: 16px;
+    }
+
+    #peliculas p {
+        font-size: 12px;
+    }
+
+    #peliculas button {
+        margin: 5px 10px;
+    }
+}
+
+@media (max-width: 340px) {
+    #peliculas {
+        grid-template-columns: 1fr;
+    }
+}

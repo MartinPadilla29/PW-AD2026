@@ -1,227 +1,53 @@
-
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CineVault | Catálogo de películas</title>
-    <link rel="stylesheet" href="estilos.css">
+  <meta charset="UTF-8">
+  <title>Catálogo de Películas</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
+
 <body>
 
-    <!-- Encabezado -->
-    <header class="encabezado">
-        <div class="barra-navegacion">
-            <a href="#" class="logo">CINE<span>VAULT</span></a>
+  <div class="container">
 
-            <nav>
-                <a href="#registro">Registrar película</a>
-                <a href="#catalogo">Catálogo</a>
-            </nav>
-        </div>
+    <h1>🎬 Catálogo de Películas</h1>
 
-        <div class="presentacion">
-            <span class="etiqueta">TU COLECCIÓN PERSONAL</span>
-            <h1>Las grandes historias<br>merecen ser guardadas.</h1>
-            <p>
-                Registra, organiza y descubre tus películas favoritas
-                en un solo lugar.
-            </p>
-            <a href="#registro" class="boton-principal">
-                Registrar película
-            </a>
-        </div>
-    </header>
+    <section class="form-section">
+      <h2>➕ Agregar Película</h2>
 
-    <main class="contenedor">
+      <div class="form">
+        <input type="hidden" id="peliculaId">
 
-        <!-- Formulario de registro -->
-        <section class="seccion-registro" id="registro">
+        <input type="text" id="nombre" placeholder="Nombre">
+        <input type="text" id="director" placeholder="Director">
+        <input type="number" id="duracion" placeholder="Duración (min)">
+        <input type="number" id="año" placeholder="Año">
+        <input type="number" id="calificacion" placeholder="Calificación">
+        <input type="text" id="imagen" placeholder="URL de imagen">
 
-            <div class="titulo-seccion">
-                <span class="subtitulo">AMPLÍA TU COLECCIÓN</span>
-                <h2>Registrar película</h2>
-                <p>Completa los datos de la película que deseas agregar.</p>
-            </div>
+        <button id="btnGuardar" onclick="guardarPelicula()">
+          Crear Película
+        </button>
 
-            <form class="formulario" action="#" method="post">
+        <button id="btnCancelar" onclick="limpiarCampos()" style="display:none">
+          Cancelar
+        </button>
+      </div>
+    </section>
 
-                <div class="campo">
-                    <label for="nombre">Nombre de la película</label>
-                    <input 
-                        type="text"
-                        id="nombre"
-                        name="nombre"
-                        placeholder="Ej. Interestelar"
-                        required>
-                </div>
+    <section>
+      <h2>📽️ Lista de Películas</h2>
 
-                <div class="campo">
-                    <label for="director">Director</label>
-                    <input
-                        type="text"
-                        id="director"
-                        name="director"
-                        placeholder="Ej. Christopher Nolan"
-                        required>
-                </div>
+      <div id="peliculas" class="card-container"></div>
 
-                <div class="campo">
-                    <label for="anio">Año de estreno</label>
-                    <input
-                        type="number"
-                        id="anio"
-                        name="anio"
-                        min="1888"
-                        placeholder="Ej. 2014"
-                        required>
-                </div>
+    </section>
 
-                <div class="campo">
-                    <label for="duracion">Duración</label>
-                    <input
-                        type="text"
-                        id="duracion"
-                        name="duracion"
-                        placeholder="Ej. 169 min"
-                        required>
-                </div>
+  </div>
 
-                <div class="campo campo-completo">
-                    <label for="imagen">Imagen / Póster</label>
-                    <input
-                        type="url"
-                        id="imagen"
-                        name="imagen"
-                        placeholder="https://ejemplo.com/poster.jpg"
-                        required>
-                </div>
-
-                <div class="acciones campo-completo">
-                    <button type="submit" class="boton-guardar">
-                        + Guardar Película
-                    </button>
-                </div>
-
-            </form>
-        </section>
-
-        <!-- Catálogo de películas -->
-        <section class="seccion-catalogo" id="catalogo">
-
-            <div class="encabezado-catalogo">
-                <div class="titulo-seccion">
-                    <span class="subtitulo">TU BIBLIOTECA DIGITAL</span>
-                    <h2>Catálogo de películas</h2>
-                    <p>Explora las historias de tu colección.</p>
-                </div>
-
-                <span class="contador">4 películas</span>
-            </div>
-
-            <div class="grilla-peliculas">
-
-                <!-- Película 1 -->
-                <article class="tarjeta">
-                    <div class="poster">
-                        <img
-                            src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"
-                            alt="Póster de Interestelar"
-                            loading="lazy">
-                        <span class="anio-pelicula">2014</span>
-                    </div>
-
-                    <div class="informacion">
-                        <h3>Interestelar</h3>
-                        <p class="director">Christopher Nolan</p>
-
-                        <div class="detalles">
-                            <span>2014</span>
-                            <span class="separador"></span>
-                            <span>169 min</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Película 2 -->
-                <article class="tarjeta">
-                    <div class="poster">
-                        <img
-                            src="https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg"
-                            alt="Póster de El origen"
-                            loading="lazy">
-                        <span class="anio-pelicula">2010</span>
-                    </div>
-
-                    <div class="informacion">
-                        <h3>El origen</h3>
-                        <p class="director">Christopher Nolan</p>
-
-                        <div class="detalles">
-                            <span>2010</span>
-                            <span class="separador"></span>
-                            <span>148 min</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Película 3 -->
-                <article class="tarjeta">
-                    <div class="poster">
-                        <img
-                            src="https://image.tmdb.org/t/p/w500/d5NXSklXo0qyIYkgV94XAgMIckC.jpg"
-                            alt="Póster de Dune"
-                            loading="lazy">
-                        <span class="anio-pelicula">2021</span>
-                    </div>
-
-                    <div class="informacion">
-                        <h3>Dune</h3>
-                        <p class="director">Denis Villeneuve</p>
-
-                        <div class="detalles">
-                            <span>2021</span>
-                            <span class="separador"></span>
-                            <span>155 min</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Película 4 -->
-                <article class="tarjeta">
-                    <div class="poster">
-                        <img
-                            src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg"
-                            alt="Póster de Batman: El caballero de la noche"
-                            loading="lazy">
-                        <span class="anio-pelicula">2008</span>
-                    </div>
-
-                    <div class="informacion">
-                        <h3>El caballero de la noche</h3>
-                        <p class="director">Christopher Nolan</p>
-
-                        <div class="detalles">
-                            <span>2008</span>
-                            <span class="separador"></span>
-                            <span>152 min</span>
-                        </div>
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Pie de página -->
-    <footer class="pie-pagina">
-        <a href="#" class="logo">CINE<span>VAULT</span></a>
-        <p>Un espacio para los amantes del cine.</p>
-        <p class="copyright">
-            &copy; 2026 CineVault. Todos los derechos reservados.
-        </p>
-    </footer>
+  <script src="app.js"></script>
 
 </body>
+
 </html>
